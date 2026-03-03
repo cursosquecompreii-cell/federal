@@ -1,0 +1,480 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ============================================================
+   FEDERAL ASSOCIADOS — LUXURY NOIR CINEMATIC
+   Design Philosophy: Cinematographic noir — dark, elegant,
+   golden details as points of light and focus.
+   Typography: Cormorant Garamond (display) + Cinzel (labels) + Lato (body)
+   Colors: Deep black #0D0D0D + Warm gold #C8A84B + Cream #F0EBE0
+   ============================================================ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+}
+
+:root {
+  --radius: 0.25rem;
+  
+  /* Luxury Noir Palette */
+  --background: oklch(0.085 0.005 60);
+  --foreground: oklch(0.94 0.015 75);
+  --card: oklch(0.11 0.005 60);
+  --card-foreground: oklch(0.94 0.015 75);
+  --popover: oklch(0.11 0.005 60);
+  --popover-foreground: oklch(0.94 0.015 75);
+  
+  /* Gold as primary */
+  --primary: oklch(0.72 0.12 75);
+  --primary-foreground: oklch(0.085 0.005 60);
+  
+  --secondary: oklch(0.15 0.005 60);
+  --secondary-foreground: oklch(0.85 0.015 75);
+  --muted: oklch(0.18 0.005 60);
+  --muted-foreground: oklch(0.55 0.015 75);
+  --accent: oklch(0.72 0.12 75);
+  --accent-foreground: oklch(0.085 0.005 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.72 0.12 75);
+  
+  /* Gold tokens */
+  --gold: oklch(0.72 0.12 75);
+  --gold-light: oklch(0.82 0.10 78);
+  --gold-dark: oklch(0.58 0.10 72);
+  
+  /* Sidebar */
+  --sidebar: oklch(0.11 0.005 60);
+  --sidebar-foreground: oklch(0.94 0.015 75);
+  --sidebar-primary: oklch(0.72 0.12 75);
+  --sidebar-primary-foreground: oklch(0.085 0.005 60);
+  --sidebar-accent: oklch(0.15 0.005 60);
+  --sidebar-accent-foreground: oklch(0.94 0.015 75);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.72 0.12 75);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Lato', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 3rem;
+      padding-right: 3rem;
+      max-width: 1320px;
+    }
+  }
+  
+  /* Gold divider ornament */
+  .gold-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .gold-divider::before,
+  .gold-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.72 0.12 75 / 0.6), transparent);
+  }
+  
+  /* Gold shimmer button */
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, oklch(0.72 0.12 75), oklch(0.82 0.10 78), oklch(0.65 0.10 72));
+    color: oklch(0.085 0.005 60);
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .btn-gold:hover::before {
+    left: 100%;
+  }
+  
+  .btn-gold:hover {
+    box-shadow: 0 0 30px oklch(0.72 0.12 75 / 0.5);
+    transform: translateY(-1px);
+  }
+  
+  /* Gold outline button */
+  .btn-outline-gold {
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    color: oklch(0.82 0.10 78);
+    border: 1px solid oklch(0.72 0.12 75 / 0.6);
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-outline-gold:hover {
+    background: oklch(0.72 0.12 75 / 0.1);
+    border-color: oklch(0.82 0.10 78);
+    box-shadow: 0 0 20px oklch(0.72 0.12 75 / 0.2);
+    color: oklch(0.90 0.08 78);
+  }
+  
+  /* Luxury card */
+  .luxury-card {
+    background: oklch(0.11 0.005 60);
+    border: 1px solid oklch(1 0 0 / 6%);
+    transition: all 0.4s ease;
+  }
+  
+  .luxury-card:hover {
+    border-color: oklch(0.72 0.12 75 / 0.4);
+    box-shadow: 0 8px 40px oklch(0.72 0.12 75 / 0.08), 0 0 0 1px oklch(0.72 0.12 75 / 0.15);
+    transform: translateY(-4px);
+  }
+  
+  /* Plan card featured */
+  .plan-card-featured {
+    background: linear-gradient(145deg, oklch(0.13 0.008 65), oklch(0.10 0.005 60));
+    border: 1px solid oklch(0.72 0.12 75 / 0.5);
+    box-shadow: 0 0 40px oklch(0.72 0.12 75 / 0.12), inset 0 1px 0 oklch(0.72 0.12 75 / 0.2);
+  }
+  
+  /* Section label */
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: oklch(0.72 0.12 75);
+  }
+  
+  /* Gold text */
+  .text-gold {
+    color: oklch(0.72 0.12 75);
+  }
+  
+  .text-gold-light {
+    color: oklch(0.82 0.10 78);
+  }
+  
+  /* Scroll reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Gold gradient text */
+  .gradient-gold {
+    background: linear-gradient(135deg, oklch(0.65 0.10 72), oklch(0.82 0.10 78), oklch(0.72 0.12 75));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Noise texture overlay */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN — MOBILE, TABLET, DESKTOP
+   ============================================================ */
+
+/* Mobile First - Base styles already optimized for mobile */
+
+/* Tablet (640px and up) */
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+  
+  p {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+  }
+}
+
+/* Tablet Large (768px and up) */
+@media (min-width: 768px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  
+  h1 {
+    font-size: clamp(3rem, 7vw, 4.5rem);
+  }
+  
+  p {
+    font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  h1 {
+    font-size: clamp(3.5rem, 8vw, 5rem);
+  }
+  
+  p {
+    font-size: clamp(1.1rem, 2.3vw, 1.3rem);
+  }
+}
+
+/* Large Desktop (1280px and up) */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+  
+  h1 {
+    font-size: clamp(4rem, 8vw, 5.5rem);
+  }
+  
+  p {
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  }
+}
+
+/* Extra Large Desktop (1536px and up) */
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1400px;
+  }
+  
+  h1 {
+    font-size: clamp(4.5rem, 8vw, 6rem);
+  }
+  
+  p {
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  }
+}
+
+/* Mobile - Specific optimizations */
+@media (max-width: 639px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Ensure buttons stack on mobile */
+  .flex-col {
+    flex-direction: column;
+  }
+  
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  
+  /* Reduce padding on mobile */
+  section {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  
+  /* Optimize stats display on mobile */
+  .flex-1 {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+  
+  /* Reduce gap on mobile */
+  .gap-4 {
+    gap: 1rem;
+  }
+  
+  .gap-6 {
+    gap: 1.5rem;
+  }
+  
+  .gap-8 {
+    gap: 1.5rem;
+  }
+}
+
+/* Landscape mode optimization */
+@media (max-height: 600px) and (orientation: landscape) {
+  section {
+    min-height: auto;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: 0.25rem;
+  }
+  
+  p {
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    margin-bottom: 1rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  section {
+    page-break-inside: avoid;
+  }
+  
+  .btn-gold,
+  .btn-outline-gold {
+    border: 1px solid #000;
+    color: #000;
+  }
+}
+
+/* High DPI displays */
+@media (min-resolution: 2dppx) {
+  .btn-gold,
+  .btn-outline-gold {
+    border-width: 1px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode preference (if needed) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.085 0.005 60);
+    --foreground: oklch(0.94 0.015 75);
+  }
+}
+
+/* Light mode preference */
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: oklch(0.085 0.005 60);
+    --foreground: oklch(0.94 0.015 75);
+  }
+}
